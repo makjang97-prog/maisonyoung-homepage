@@ -87,6 +87,7 @@
      HTML 의 <figure class="film" data-video="주소" data-title="제목"> 에
      유튜브(https://youtu.be/ID, https://www.youtube.com/watch?v=ID) 또는
      MP4/웹 영상 주소를 넣으면 카드가 플레이어로 바뀝니다.
+     유튜브는 썸네일만 먼저 보여 주고, 누르면 그때 재생합니다(페이지 가볍게).
      제목(data-title)을 넣으면 프레임 아래 캡션에 표시됩니다. */
   function youtubeId(url) {
     var m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{6,})/);
@@ -101,34 +102,67 @@
     if (!src || !frame) return;
 
     var yt = youtubeId(src);
-    var el;
+    var label = title || '메종영 포트폴리오 영상';
+
+    if (cap) {
+      cap.innerHTML = '';
+      var capSpan = document.createElement('span');
+      capSpan.textContent = label;
+      cap.appendChild(capSpan);
+    }
 
     if (yt) {
-      el = document.createElement('iframe');
-      el.src = 'https://www.youtube.com/embed/' + yt + '?rel=0';
-      el.title = title || '메종영 포트폴리오 영상';
-      el.loading = 'lazy';
-      el.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-      el.allowFullscreen = true;
-    } else {
-      el = document.createElement('video');
-      el.src = src;
-      el.controls = true;
-      el.playsInline = true;
-      el.preload = 'metadata';
-      if (title) el.setAttribute('aria-label', title);
+      var metaEl = frame.querySelector('.film__meta');
+      var metaText = metaEl ? metaEl.textContent : '';
+
+      var facade = document.createElement('button');
+      facade.type = 'button';
+      facade.className = 'film__facade';
+      facade.setAttribute('aria-label', label + ' 재생');
+
+      var thumb = document.createElement('img');
+      thumb.src = 'https://i.ytimg.com/vi/' + yt + '/hqdefault.jpg';
+      thumb.alt = '';
+      thumb.loading = 'lazy';
+      facade.appendChild(thumb);
+
+      var play = document.createElement('span');
+      play.className = 'film__play';
+      play.setAttribute('aria-hidden', 'true');
+      facade.appendChild(play);
+
+      frame.innerHTML = '';
+      frame.appendChild(facade);
+      if (metaText.trim()) {
+        var metaNew = document.createElement('span');
+        metaNew.className = 'film__meta';
+        metaNew.textContent = metaText.trim();
+        frame.appendChild(metaNew);
+      }
+
+      facade.addEventListener('click', function () {
+        var iframe = document.createElement('iframe');
+        iframe.src = 'https://www.youtube.com/embed/' + yt + '?rel=0&autoplay=1';
+        iframe.title = label;
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        iframe.allowFullscreen = true;
+        frame.innerHTML = '';
+        frame.appendChild(iframe);
+        frame.style.background = '#000';
+      });
+      return;
     }
+
+    var el = document.createElement('video');
+    el.src = src;
+    el.controls = true;
+    el.playsInline = true;
+    el.preload = 'metadata';
+    el.setAttribute('aria-label', label);
 
     frame.innerHTML = '';
     frame.appendChild(el);
     frame.style.background = '#000';
-
-    if (cap) {
-      cap.innerHTML = '';
-      var span = document.createElement('span');
-      span.textContent = title || '메종영 포트폴리오 영상';
-      cap.appendChild(span);
-    }
   });
 
   /* ---------- 6. 상담 폼 (정적 사이트 → 메일 앱으로 전달) ---------- */
