@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://maisonyoung.co.kr/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://maisonyoung.co.kr/images/eardream-set-1600.jpg</image:loc>
+      <image:title>(주)메종영 — 인천광역시 i+ 이어드림 홍보영상 촬영 현장</image:title>
+    </image:image>
+  </url>
+</urlset>

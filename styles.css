@@ -1714,3 +1714,73 @@ a.contact__value:hover { color: var(--gold-hover); }
   .member { grid-template-columns: 1fr; }
   .member__media { aspect-ratio: 16 / 10; }
 }
+
+/* =========================================================
+   19. 자주 묻는 질문 (FAQ)
+   ========================================================= */
+.section--faq {
+  background: var(--bg);
+  border-top: 1px solid var(--line-soft);
+}
+
+.faq {
+  max-width: 900px;
+  margin-top: clamp(36px, 4.2vw, 56px);
+  border-top: 1px solid var(--line);
+}
+
+.faq__item { border-bottom: 1px solid var(--line-soft); }
+
+.faq__q {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: clamp(14px, 2vw, 26px);
+  padding: clamp(19px, 2.1vw, 26px) 0;
+  list-style: none;
+  cursor: pointer;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(15px, 1.22vw, 18px);
+  line-height: 1.65;
+  color: var(--ivory);
+  transition: color .3s var(--ease);
+}
+.faq__q::-webkit-details-marker { display: none; }
+.faq__q::marker { content: ""; }
+.faq__q:hover { color: var(--gold-hover); }
+
+.faq__num {
+  font-family: var(--display);
+  font-size: 12px;
+  letter-spacing: .2em;
+  color: var(--gold);
+  line-height: 1.95;
+}
+
+.faq__q::after {
+  content: "+";
+  font-family: var(--display);
+  font-size: 19px;
+  line-height: 1;
+  color: var(--gold);
+  transition: transform .3s var(--ease);
+}
+.faq__item[open] .faq__q::after { content: "−"; }
+
+.faq__a {
+  padding: 0 0 clamp(20px, 2.2vw, 28px) clamp(34px, 3.4vw, 46px);
+}
+.faq__a p {
+  font-size: clamp(13.5px, 1.02vw, 15px);
+  line-height: 1.95;
+  color: var(--body);
+}
+
+@media (max-width: 760px) {
+  .faq { margin-top: 28px; }
+  .faq__q { padding: 17px 0; font-size: 14.5px; gap: 12px; }
+  .faq__num { font-size: 11px; }
+  .faq__a { padding: 0 0 22px; }
+  .faq__a p { font-size: 13px; }
+}
