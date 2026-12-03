@@ -1542,6 +1542,7 @@ a.contact__value:hover { color: var(--gold-hover); }
 .member__content .member__name { margin-top: 10px; }
 
 .member--lead {
+  align-items: center;
   grid-column: 1 / -1;
   grid-template-columns: minmax(180px, 25%) minmax(0, 1fr);
 }
